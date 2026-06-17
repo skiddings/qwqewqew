@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felony - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0d0d0d;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        nav {
+            position: relative;
+            z-index: 10;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 70px;
+            background: #0d0d0d;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .brand {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 40px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-center a {
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .nav-center a:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+        }
+
+        .btn-ghost:hover {
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: #0d0d0d;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        main {
+            padding: 100px 70px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #ffffff;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .hero-buttons .btn {
+            padding: 14px 32px;
+            font-size: 15px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: 150px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .section-left h2 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #ffffff;
+            margin-bottom: 50px;
+        }
+
+        .section-left p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .skillset-container {
+            margin-top: 40px;
+        }
+
+        .skill-group {
+            margin-bottom: 45px;
+            padding-left: 0;
+            border-left: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .skill-group:hover {
+            border-left-color: transparent;
+        }
+
+        .skill-group h3 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .skill-group p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 17px;
+            line-height: 1.7;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        .ui-showcase {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .ui-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .ui-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .ui-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .ui-card-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.2));
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .ui-card-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .ui-card h4 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .ui-card p {
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .cta-section {
+            max-width: 800px;
+            margin: 150px auto 100px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 16px;
+        }
+
+        .code-animation-box {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 40px;
+        }
+
+        .bar {
+            width: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 2px;
+            animation: wave 1.5s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                height: 20px;
+            }
+            50% {
+                height: 180px;
+            }
+        }
+
+        .bar:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .bar:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .bar:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .bar:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .bar:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .bar:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .bar:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .bar:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+
+        .bar:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+
+        .bar:nth-child(10) {
+            animation-delay: 0.9s;
+        }
+
+        .bar:nth-child(11) {
+            animation-delay: 1s;
+        }
+
+        .bar:nth-child(12) {
+            animation-delay: 1.1s;
+        }
+
+        .bar:nth-child(13) {
+            animation-delay: 1.2s;
+        }
+
+        .bar:nth-child(14) {
+            animation-delay: 1.3s;
+        }
+
+        .bar:nth-child(15) {
+            animation-delay: 1.4s;
+        }
+
+        .pic-box-container {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            transition: transform 0.3s ease;
+        }
+
+        .grid-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .grid-background::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: gridMove 3s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(30px, -30px);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero p {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .section {
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .section:nth-of-type(1) {
+            animation-delay: 0.3s;
+        }
+
+        .section:nth-of-type(2) {
+            animation-delay: 0.5s;
+        }
+
+        .section:nth-of-type(3) {
+            animation-delay: 0.7s;
+        }
+
+        .skill-group {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .skill-group:nth-child(1) {
+            animation-delay: 0.5s;
+        }
+
+        .skill-group:nth-child(2) {
+            animation-delay: 0.7s;
+        }
+
+        .skill-group:nth-child(3) {
+            animation-delay: 0.9s;
+        }
+
+        .ui-card {
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .ui-card:nth-child(1) {
+            animation-delay: 0.8s;
+        }
+
+        .ui-card:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .ui-card:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .ui-card:nth-child(4) {
+            animation-delay: 1.4s;
+        }
+
+        .bar {
+            animation: fadeIn 0.8s ease-out both, wave 1.5s ease-in-out infinite;
+        }
+
+        .cta-section {
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-6px);
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 16px;
+        }
+
+        .project-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .project-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .project-lang {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            padding: 4px 10px;
+        }
+
+        .section-full {
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .section-full h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .section-full > p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+        }
+
+        .stack-section {
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .stack-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .stack-section > p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.45);
+            line-height: 1.6;
+            margin-bottom: 70px;
+        }
+
+        .stack-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .stack-row {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 40px;
+            align-items: baseline;
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stack-row:first-child {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .stack-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .stack-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stack-tag {
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            padding: 7px 16px;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .stack-tag:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        @media (max-width: 768px) {
+            .stack-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .stack-section h2 {
+                font-size: 36px;
+            }
+        }
+
+        /* Who Am I */
+        .whoami-section {
+            max-width: 1200px;
+            margin: 150px auto;
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .whoami-photo-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .whoami-photo-frame {
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+        }
+
+        .whoami-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            filter: grayscale(20%);
+            transition: filter 0.4s ease;
+        }
+
+        .whoami-photo-frame:hover img {
+            filter: grayscale(0%);
+        }
+
+        .whoami-photo-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(13,13,13,0.5) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .whoami-secondary-frame {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .whoami-secondary-frame img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            filter: grayscale(20%);
+            transition: filter 0.4s ease;
+        }
+
+        .whoami-secondary-frame:hover img {
+            filter: grayscale(0%);
+        }
+
+        .whoami-badge {
+            position: absolute;
+            bottom: -18px;
+            right: -18px;
+            background: #0d0d0d;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 16px 22px;
+            z-index: 2;
+        }
+
+        .whoami-badge-num {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+        }
+
+        .whoami-badge-label {
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .whoami-content h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 30px;
+            line-height: 1.15;
+        }
+
+        .whoami-heading {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .whoami-heading h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.15;
+            margin-bottom: 0;
+        }
+
+        .whoami-gif {
+            height: 52px;
+            width: auto;
+            border-radius: 6px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .whoami-content p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .whoami-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-top: 40px;
+        }
+
+        .whoami-fact {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .whoami-fact:first-child {
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .fact-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.25);
+            min-width: 80px;
+        }
+
+        .fact-value {
+            font-size: 15px;
+            color: rgba(255,255,255,0.75);
+            font-weight: 500;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .timeline-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .timeline-section > p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 70px;
+        }
+
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 1px;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .tl-item {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 40px;
+            padding: 32px 0 32px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: 38px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .tl-year {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.3);
+            padding-left: 24px;
+            padding-top: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .tl-body h4 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .tl-body p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+        }
+
+        /* Interests */
+        .interests-section {
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .interests-section h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .interests-section > p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 60px;
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .interest-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 36px 32px;
+            transition: all 0.3s ease;
+        }
+
+        .interest-card:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.13);
+            transform: translateY(-5px);
+        }
+
+        .interest-num {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.2);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .interest-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .interest-card p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            .whoami-section {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+            .whoami-badge {
+                bottom: 12px;
+                right: 12px;
+            }
+            .whoami-content h2,
+            .timeline-section h2,
+            .interests-section h2 {
+                font-size: 36px;
+            }
+            .tl-item {
+                grid-template-columns: 80px 1fr;
+                gap: 20px;
+            }
+            .interests-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Timezone Section */
+        .tz-section {
+            max-width: 1200px;
+            margin: 150px auto;
+        }
+
+        .tz-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .tz-heading h2 {
+            margin-bottom: 0;
+            font-size: 72px;
+        }
+
+        .tz-lottie {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+        .tz-section > p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 60px;
+        }
+
+        .tz-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .tz-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            padding: 36px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tz-card.primary {
+            border-color: rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .tz-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .tz-time {
+            font-size: 52px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tz-date {
+            font-size: 14px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 10px;
+        }
+
+        .tz-name {
+            font-size: 13px;
+            color: rgba(255,255,255,0.25);
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .tz-status {
+            position: absolute;
+            top: 36px;
+            right: 40px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .tz-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #10b981;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .tz-dot.offline {
+            background: rgba(255,255,255,0.2);
+            animation: none;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .tz-status-text {
+            color: rgba(255,255,255,0.35);
+        }
+
+        .tz-availability {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 36px 40px;
+            margin-bottom: 20px;
+        }
+
+        .tz-avail-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .tz-avail-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .tz-avail-row {
+            display: grid;
+            grid-template-columns: 140px 1fr auto;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            gap: 20px;
+        }
+
+        .tz-avail-row:last-child {
+            border-bottom: none;
+        }
+
+        .avail-day {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 500;
+        }
+
+        .avail-bar-wrap {
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .avail-bar {
+            height: 100%;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .avail-bar.high { background: #10b981; width: 85%; }
+        .avail-bar.med  { background: rgba(255,255,255,0.3); width: 50%; }
+        .avail-bar.low  { background: rgba(255,255,255,0.12); width: 20%; }
+
+        .avail-note {
+            font-size: 12px;
+            color: rgba(255,255,255,0.3);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .contact-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .contact-block {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 14px;
+            padding: 32px 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-block:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.13);
+        }
+
+        .contact-block-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+
+        .contact-block-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .contact-block-info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .contact-block-info p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .tz-grid, .contact-row {
+                grid-template-columns: 1fr;
+            }
+            .tz-time {
+                font-size: 38px;
+            }
+            .tz-section h2 {
+                font-size: 36px;
+            }
+            .tz-avail-row {
+                grid-template-columns: 100px 1fr auto;
+            }
+        }
+
+        .divider {
+            max-width: 1200px;
+            margin: 0 auto;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            font-size: 18px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .section-full h2 {
+                font-size: 36px;
+            }
+            .footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+        .pic-box-container:hover {
+            transform: scale(1.05);
+        }
+
+        .pic-box {
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+            width: 120%;
+            height: 120%;
+            z-index: 3;
+            margin-top: -80px;
+        }
+
+        .pic-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .pic-box:hover img {
+            transform: scale(1.05);
+        }
+
+        .bar {
+            width: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 2px;
+            animation: wave 1.5s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                height: 20px;
+            }
+            50% {
+                height: 180px;
+            }
+        }
+
+        .bar:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .bar:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .bar:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .bar:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .bar:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .bar:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .bar:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .bar:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+
+        .bar:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+
+        .bar:nth-child(10) {
+            animation-delay: 0.9s;
+        }
+
+        .bar:nth-child(11) {
+            animation-delay: 1s;
+        }
+
+        .bar:nth-child(12) {
+            animation-delay: 1.1s;
+        }
+
+        .bar:nth-child(13) {
+            animation-delay: 1.2s;
+        }
+
+        .bar:nth-child(14) {
+            animation-delay: 1.3s;
+        }
+
+        .bar:nth-child(15) {
+            animation-delay: 1.4s;
+        }
+
+        .code-showcase {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .code-title {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .code-table {
+            width: 100%;
+        }
+
+        .code-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            align-items: center;
+        }
+
+        .code-row:last-child {
+            border-bottom: none;
+        }
+
+        .code-cell {
+            font-size: 14px;
+        }
+
+        .code-cell.header {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .code-name {
+            color: #ffffff;
+            font-weight: 500;
+        }
+
+        .code-desc {
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .code-value {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+        }
+
+        .code-metric {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .code-positive {
+            color: #10b981;
+        }
+
+        .code-negative {
+            color: #ef4444;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            main {
+                padding: 60px 30px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin: 80px auto;
+            }
+
+            .section-left h2 {
+                font-size: 36px;
+            }
+
+            .code-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .ui-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-section h2 {
+                font-size: 36px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="brand">Felony</div>
+        <div class="nav-center">
+            <a href="index.html">Home</a>
+        </div>
+        <div class="nav-actions">
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>Building Digital Experiences That Matter</h1>
+            <p>Engineer of secure systems. I hunt vulnerabilities before they hunt you. Security is not optional.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">View My Work</button>
+                <button class="btn btn-ghost">Learn More</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-left">
+                <h2>Skillset</h2>
+                <div class="skillset-container">
+                    <div class="skill-group">
+                        <h3>SYSTEMS</h3>
+                        <p>C/C++, Assembly, Memory Management.</p>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h3>REVERSING</h3>
+                        <p>Ghidra, Static Analysis, Binary Exploitation.</p>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h3>MODDING</h3>
+                        <p>Game engine manipulation and tool building.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="code-animation-box">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="pic-box-container">
+                <div class="grid-background"></div>
+                <div class="pic-box">
+                    <img src="pic/image1.png" alt="Experience">
+                </div>
+            </div>
+            <div class="section-left">
+                <h2>5 years of experience</h2>
+                <p>Started coding at a young age and never looked back. From writing my first "Hello World" to architecting complex systems and exploiting binaries, every line of code has been a step toward mastery.</p>
+                <p>What began as curiosity evolved into a passion for low-level systems, reverse engineering, and pushing the boundaries of what's possible with code.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-left">
+                <h2>UI Development</h2>
+                <p>Beautiful interfaces meet performant code. I craft user experiences that are not only visually stunning but optimized down to the pixel.</p>
+                <div class="skillset-container">
+                    <div class="skill-group">
+                        <h3>FRONTEND</h3>
+                        <p>React, Vue.js, Custom component libraries.</p>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h3>DESIGN</h3>
+                        <p>Modern UI/UX, Animation, Responsive layouts.</p>
+                    </div>
+                    
+                    <div class="skill-group">
+                        <h3>PERFORMANCE</h3>
+                        <p>Optimized rendering, Fast load times, Clean code.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="ui-showcase">
+                <div class="ui-grid">
+                    <div class="ui-card">
+                        <div class="ui-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#ffa500" stroke-width="2">
+                                <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+                            </svg>
+                        </div>
+                        <h4>Fast</h4>
+                        <p>Optimized for speed</p>
+                    </div>
+                    <div class="ui-card">
+                        <div class="ui-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#ff69b4" stroke-width="2">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </div>
+                        <h4>Beautiful</h4>
+                        <p>Clean aesthetics</p>
+                    </div>
+                    <div class="ui-card">
+                        <div class="ui-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#4169e1" stroke-width="2">
+                                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                <line x1="12" y1="18" x2="12" y2="18"/>
+                            </svg>
+                        </div>
+                        <h4>Responsive</h4>
+                        <p>Works everywhere</p>
+                    </div>
+                    <div class="ui-card">
+                        <div class="ui-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <h4>Maintainable</h4>
+                        <p>Clean architecture</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Projects Section -->
+        <div class="section-full">
+            <h2>Projects</h2>
+            <p>A selection of things I've built, broken, and rebuilt.</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <span class="project-tag">Reverse Engineering</span>
+                    <h3>BinScope</h3>
+                    <p>A lightweight binary analysis tool built on top of Ghidra's headless API. Automates vulnerability pattern detection across large codebases.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">C++</span>
+                        <span class="project-lang">Python</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Game Modding</span>
+                    <h3>EngineHook</h3>
+                    <p>Runtime game engine hooking framework. Intercepts rendering and physics calls to inject custom behaviour without source access.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">C++</span>
+                        <span class="project-lang">Assembly</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Security</span>
+                    <h3>MemTrace</h3>
+                    <p>Memory tracer and heap profiler for catching use-after-free and buffer overflow conditions in native applications at runtime.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">C</span>
+                        <span class="project-lang">x86 ASM</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Tooling</span>
+                    <h3>PacketSniff</h3>
+                    <p>Custom network packet inspector with real-time decoding for proprietary game protocols. Built for traffic analysis and RE work.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">C++</span>
+                        <span class="project-lang">WinSock</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">UI / Frontend</span>
+                    <h3>DashKit</h3>
+                    <p>Modular dashboard component library built from scratch. No dependencies, fully animated, dark-first design system.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">TypeScript</span>
+                        <span class="project-lang">CSS</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <span class="project-tag">Exploitation</span>
+                    <h3>ShellForge</h3>
+                    <p>Shellcode generator and encoder for x86/x64 targets. Supports custom encoding schemes to evade basic signature detection.</p>
+                    <div class="project-footer">
+                        <span class="project-lang">Python</span>
+                        <span class="project-lang">Assembly</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Stack Section -->
+        <div class="stack-section">
+            <h2>Stack</h2>
+            <p>Everything I reach for, categorized.</p>
+            <div class="stack-rows">
+                <div class="stack-row">
+                    <span class="stack-label">Languages</span>
+                    <div class="stack-items">
+                        <span class="stack-tag">C</span>
+                        <span class="stack-tag">C++</span>
+                        <span class="stack-tag">x86 / x64 ASM</span>
+                        <span class="stack-tag">Python</span>
+                        <span class="stack-tag">TypeScript</span>
+                        <span class="stack-tag">Lua</span>
+                    </div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Reversing</span>
+                    <div class="stack-items">
+                        <span class="stack-tag">Ghidra</span>
+                        <span class="stack-tag">IDA Pro</span>
+                        <span class="stack-tag">x64dbg</span>
+                        <span class="stack-tag">WinDbg</span>
+                        <span class="stack-tag">Binary Ninja</span>
+                    </div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Exploitation</span>
+                    <div class="stack-items">
+                        <span class="stack-tag">pwntools</span>
+                        <span class="stack-tag">ROPgadget</span>
+                        <span class="stack-tag">Frida</span>
+                        <span class="stack-tag">Cheat Engine</span>
+                    </div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Network</span>
+                    <div class="stack-items">
+                        <span class="stack-tag">Wireshark</span>
+                        <span class="stack-tag">Scapy</span>
+                        <span class="stack-tag">mitmproxy</span>
+                        <span class="stack-tag">Burp Suite</span>
+                    </div>
+                </div>
+                <div class="stack-row">
+                    <span class="stack-label">Dev</span>
+                    <div class="stack-items">
+                        <span class="stack-tag">Visual Studio</span>
+                        <span class="stack-tag">VS Code</span>
+                        <span class="stack-tag">CMake</span>
+                        <span class="stack-tag">Git</span>
+                        <span class="stack-tag">Linux</span>
+                        <span class="stack-tag">Windows Internals</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Who Am I -->
+        <div class="whoami-section">
+            <div class="whoami-photo-wrap">
+                <div class="whoami-photo-frame">
+                    <img src="rust-game-yc.jpg" alt="Rust">
+                </div>
+                <div class="whoami-badge">
+                    <div class="whoami-badge-num">16</div>
+                    <div class="whoami-badge-label">Years old</div>
+                </div>
+            </div>
+            <div class="whoami-content">
+                <div class="whoami-heading">
+                    <h2>Who am I?</h2>
+                    <img src="tree.gif" alt="" class="whoami-gif">
+                </div>
+                <p>I'm a 16-year-old high school student with a dual obsession — planes and code. By day I'm in class, by night I'm deep in disassemblers, compilers, and aerodynamics textbooks.</p>
+                <p>I study aerospace / aeronautical engineering in my own time, fascinated by how lift, thrust, and control surfaces actually work at a mechanical level. That same low-level curiosity is what pulled me into systems programming and reverse engineering.</p>
+                <p>Coding isn't a career goal for me right now — it's just what I do. I build tools, break software, and learn by doing.</p>
+                <div class="whoami-facts">
+                    <div class="whoami-fact">
+                        <span class="fact-label">Age</span>
+                        <span class="fact-value">16</span>
+                    </div>
+                    <div class="whoami-fact">
+                        <span class="fact-label">Status</span>
+                        <span class="fact-value">High school student</span>
+                    </div>
+                    <div class="whoami-fact">
+                        <span class="fact-label">Studies</span>
+                        <span class="fact-value">Aerospace engineering (self-taught)</span>
+                    </div>
+                    <div class="whoami-fact">
+                        <span class="fact-label">Hobby</span>
+                        <span class="fact-value">Systems programming & reverse engineering</span>
+                    </div>
+                    <div class="whoami-fact">
+                        <span class="fact-label">Handle</span>
+                        <span class="fact-value">Felony</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Timeline -->
+        <div class="timeline-section">
+            <h2>How I got here</h2>
+            <p>A rough timeline of the journey so far.</p>
+            <div class="timeline">
+                <div class="tl-item">
+                    <span class="tl-year">Early on</span>
+                    <div class="tl-body">
+                        <h4>First line of code</h4>
+                        <p>Started messing with code out of pure curiosity. Broke more than I built. That was the point.</p>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">A while back</span>
+                    <div class="tl-body">
+                        <h4>Went low-level</h4>
+                        <p>Discovered C and Assembly. Everything clicked — memory, pointers, the actual machine. Never looked back at high-level-only work.</p>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">Then</span>
+                    <div class="tl-body">
+                        <h4>Reverse engineering</h4>
+                        <p>Picked up Ghidra and x64dbg. Started taking apart binaries just to understand how they worked. Got hooked on exploitation and game modding.</p>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">Also</span>
+                    <div class="tl-body">
+                        <h4>Aerospace interest kicks in</h4>
+                        <p>Started studying plane engineering on the side — aerodynamics, propulsion, flight mechanics. The overlap with systems thinking is real.</p>
+                    </div>
+                </div>
+                <div class="tl-item">
+                    <span class="tl-year">Now</span>
+                    <div class="tl-body">
+                        <h4>Still building, still learning</h4>
+                        <p>16, in high school, juggling engineering study with serious software work. More projects in progress than I'd like to admit.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Interests -->
+        <div class="interests-section">
+            <h2>Outside the code</h2>
+            <p>What keeps me busy when I'm not staring at a disassembler.</p>
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <span class="interest-num">01</span>
+                    <h3>Plane Engineering</h3>
+                    <p>Self-studying aeronautical engineering — lift equations, propulsion systems, structural mechanics. The same obsession with "how does this actually work" that drives my code work.</p>
+                </div>
+                <div class="interest-card">
+                    <span class="interest-num">02</span>
+                    <h3>Reverse Engineering</h3>
+                    <p>Taking apart software to understand what it really does. Games, tools, binaries — if it runs on a machine, I want to know exactly how.</p>
+                </div>
+                <div class="interest-card">
+                    <span class="interest-num">03</span>
+                    <h3>Game Modding</h3>
+                    <p>Modifying games at the engine level. Not just swapping assets — hooking render calls, patching logic, injecting behaviour. The technical side, not the creative side.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Timezone & Contact -->
+        <div class="tz-section">
+            <div class="tz-heading">
+                <h2>Time zones</h2>
+                <img src="Cat Crying emojiSticker animation.gif" alt="" class="tz-lottie">
+            </div>
+            <p>Based in Canada — Eastern Standard Time. Best times to reach out below.</p>
+
+            <div class="tz-grid">
+                <div class="tz-card primary">
+                    <span class="tz-card-label">My local time</span>
+                    <div class="tz-status">
+                        <span class="tz-dot" id="status-dot"></span>
+                        <span class="tz-status-text" id="status-text">Online</span>
+                    </div>
+                    <div class="tz-time" id="clock-est">--:--:--</div>
+                    <div class="tz-date" id="date-est">--</div>
+                    <div class="tz-name">Canada — Eastern Time (EST / UTC−5)</div>
+                </div>
+                <div class="tz-card">
+                    <span class="tz-card-label">UTC</span>
+                    <div class="tz-time" id="clock-utc">--:--:--</div>
+                    <div class="tz-date" id="date-utc">--</div>
+                    <div class="tz-name">Coordinated Universal Time</div>
+                </div>
+            </div>
+
+            <div class="tz-availability">
+                <div class="tz-avail-title">Best time to reach me (EST)</div>
+                <div class="tz-avail-rows">
+                    <div class="tz-avail-row">
+                        <span class="avail-day">Mon – Fri</span>
+                        <div class="avail-bar-wrap"><div class="avail-bar med"></div></div>
+                        <span class="avail-note">After 3 PM — school hours</span>
+                    </div>
+                    <div class="tz-avail-row">
+                        <span class="avail-day">Evenings</span>
+                        <div class="avail-bar-wrap"><div class="avail-bar high"></div></div>
+                        <span class="avail-note">6 PM – 12 AM EST</span>
+                    </div>
+                    <div class="tz-avail-row">
+                        <span class="avail-day">Weekends</span>
+                        <div class="avail-bar-wrap"><div class="avail-bar high"></div></div>
+                        <span class="avail-note">Most of the day</span>
+                    </div>
+                    <div class="tz-avail-row">
+                        <span class="avail-day">Late night</span>
+                        <div class="avail-bar-wrap"><div class="avail-bar low"></div></div>
+                        <span class="avail-note">After 12 AM — unlikely</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-block">
+                    <div class="contact-block-icon">
+                        <svg viewBox="0 0 71 55" fill="#5865F2">
+                            <path d="M60.1045 4.8978C55.5792 2.8214 50.7265 1.2916 45.6527 0.41542C45.5603 0.39851 45.468 0.440769 45.4204 0.525289C44.7963 1.6353 44.105 3.0834 43.6209 4.2216C38.1637 3.4046 32.7345 3.4046 27.3892 4.2216C26.905 3.0581 26.1886 1.6353 25.5617 0.525289C25.5141 0.443589 25.4218 0.40133 25.3294 0.41542C20.2584 1.2888 15.4057 2.8186 10.8776 4.8978C10.8384 4.9147 10.8048 4.9429 10.7825 4.9795C1.57795 18.7309 -0.943561 32.1443 0.293408 45.3914C0.299005 45.4562 0.335386 45.5182 0.385761 45.5576C6.45866 50.0174 12.3413 52.7249 18.1147 54.5195C18.2071 54.5477 18.305 54.5139 18.3638 54.4378C19.7295 52.5728 20.9469 50.6063 21.9907 48.5383C22.0523 48.4172 21.9935 48.2735 21.8676 48.2256C19.9366 47.4931 18.0979 46.6 16.3292 45.5858C16.1893 45.5041 16.1781 45.304 16.3068 45.2082C16.679 44.9293 17.0513 44.6391 17.4067 44.3461C17.471 44.2926 17.5606 44.2813 17.6362 44.3151C29.2558 49.6202 41.8354 49.6202 53.3179 44.3151C53.3935 44.2785 53.4831 44.2898 53.5502 44.3433C53.9057 44.6363 54.2779 44.9293 54.6529 45.2082C54.7816 45.304 54.7732 45.5041 54.6333 45.5858C52.8646 46.6197 51.0259 47.4931 49.0921 48.2228C48.9662 48.2707 48.9102 48.4172 48.9718 48.5383C50.038 50.6034 51.2554 52.5699 52.5959 54.435C52.6519 54.5139 52.7526 54.5477 52.845 54.5195C58.6464 52.7249 64.529 50.0174 70.6019 45.5576C70.6551 45.5182 70.6887 45.459 70.6943 45.3942C72.1747 30.0791 68.2147 16.7757 60.1968 4.9823C60.1772 4.9429 60.1437 4.9147 60.1045 4.8978ZM23.7259 37.3253C20.2276 37.3253 17.3451 34.1136 17.3451 30.1693C17.3451 26.225 20.1717 23.0133 23.7259 23.0133C27.308 23.0133 30.1626 26.2532 30.1066 30.1693C30.1066 34.1136 27.28 37.3253 23.7259 37.3253ZM47.3178 37.3253C43.8196 37.3253 40.9371 34.1136 40.9371 30.1693C40.9371 26.225 43.7636 23.0133 47.3178 23.0133C50.9 23.0133 53.7545 26.2532 53.6986 30.1693C53.6986 34.1136 50.9 37.3253 47.3178 37.3253Z"/>
+                        </svg>
+                    </div>
+                    <div class="contact-block-info">
+                        <h4>@goodguyfelony</h4>
+                        <p>Discord — preferred contact</p>
+                    </div>
+                </div>
+                <div class="contact-block">
+                    <div class="contact-block-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="18" rx="3"/>
+                            <path d="M8 10h8M8 14h5"/>
+                        </svg>
+                    </div>
+                    <div class="contact-block-info">
+                        <h4>Discord ID</h4>
+                        <p>1493648948978782379</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="footer">
+            <span class="footer-brand">Felony</span>
+            <span class="footer-copy">© 2026 — Built from scratch.</span>
+        </div>
+
+        <script>
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function formatTime(date) {
+                return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds());
+            }
+
+            function formatDate(date) {
+                return date.toLocaleDateString('en-CA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            }
+
+            function tick() {
+                const now = new Date();
+
+                // EST (UTC-5) / EDT (UTC-4) — use America/Toronto
+                const est = new Date(now.toLocaleString('en-US', { timeZone: 'America/Toronto' }));
+                const utc = new Date(now.toLocaleString('en-US', { timeZone: 'UTC' }));
+
+                document.getElementById('clock-est').textContent = formatTime(est);
+                document.getElementById('date-est').textContent = formatDate(est);
+                document.getElementById('clock-utc').textContent = formatTime(utc);
+                document.getElementById('date-utc').textContent = formatDate(utc);
+
+                // Online indicator: online 3pm–midnight EST (15:00–24:00), weekends all day
+                const h = est.getHours();
+                const day = est.getDay(); // 0=Sun, 6=Sat
+                const isWeekend = day === 0 || day === 6;
+                const isOnline = isWeekend || (h >= 15 && h < 24);
+
+                const dot = document.getElementById('status-dot');
+                const txt = document.getElementById('status-text');
+                if (isOnline) {
+                    dot.classList.remove('offline');
+                    txt.textContent = 'Likely online';
+                } else {
+                    dot.classList.add('offline');
+                    txt.textContent = 'Likely offline';
+                }
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        </script>
+
+    </main>
+</body>
+</html>
